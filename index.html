@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaundryCare — Book Your Laundry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="#home" aria-label="LaundryCare home">Logo</a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#about">About Us</a>
+      </nav>
+      <div class="user-actions">
+        <span class="username" id="username">Username</span>
+        <button class="logout" id="logoutBtn" aria-label="Log out" title="Log out">↪</button>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="page-shell" id="home">
+    <section class="left-column">
+      <div class="panel cart-panel">
+        <div class="panel-heading">Added Items</div>
+        <div class="cart-table-head"><span>S.No</span><span>Service Name</span><span>Price</span><span></span></div>
+        <div id="cartItems" class="cart-content">
+          <div class="empty-cart"><span class="info-icon">i</span><strong>No Items Added</strong><p>Add items to the cart from the services bar</p></div>
+        </div>
+        <div class="total-row"><strong>Total Amount</strong><strong id="totalAmount">₹ 0</strong></div>
+      </div>
+
+      <form class="panel booking-panel" id="bookingForm">
+        <h2>Book Now</h2>
+        <label for="fullName">Full Name</label>
+        <input id="fullName" name="fullName" type="text" placeholder="John Doe" required />
+        <div class="form-grid">
+          <div><label for="email">Email ID</label><input id="email" name="email" type="email" placeholder="abc@gmail.com" required /></div>
+          <div><label for="phone">Phone Number</label><input id="phone" name="phone" type="tel" placeholder="0000000000" pattern="[0-9]{10}" required /></div>
+        </div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter password" minlength="6" required />
+        <button class="book-button" type="submit">Book now</button>
+      </form>
+    </section>
+
+    <section class="panel services-panel" id="services">
+      <div class="services-intro">
+        <h1>Browse Our Services</h1>
+        <p>Click on the add to cart button to add the services to your cart or press skip</p>
+      </div>
+      <div id="serviceList" class="service-list"></div>
+      <div class="service-footer"><span class="footer-check">ⓘ</span> Add the items to the cart and book now</div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer id="contact">LaundryCare <span>·</span> Fresh clothes, happy days.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
